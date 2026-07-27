@@ -1,0 +1,78 @@
+/* 
+          1. 배경 및 중앙 정렬 
+          화면 정중앙에 로딩 애니메이션을 배치하기 위해 Flexbox를 사용합니다.
+        */
+        body {
+            margin: 0;
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background-color: #f4f6f8; 
+        }
+
+        /* 
+          2. 점들을 묶어주는 부모 컨테이너 
+          3개의 점이 가로로 나란히 배치되도록 Flexbox를 적용하고 간격을 줍니다.
+        */
+        .bouncing-loader {
+            display: flex;
+            gap: 10px; /* 점과 점 사이의 간격 */
+        }
+
+        /* 3. 개별 점(동그라미)의 공통 스타일 */
+        .bouncing-loader div {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        /* 
+          4. 각 점마다 다른 색상과 애니메이션 지연(Delay) 설정 
+          :nth-child(숫자)를 사용해 첫 번째, 두 번째, 세 번째 요소를 각각 선택합니다.
+        */
+        
+        /* 첫 번째 점: 딥 네이비 (가장 먼저 출발) */
+        .bouncing-loader div:nth-child(1) {
+            background-color: #1e3799; 
+        }
+        
+        /* 두 번째 점: 스카이 블루 (0.2초 뒤 출발) */
+        .bouncing-loader div:nth-child(2) {
+            background-color: #4a69bd; 
+            animation-delay: 0.2s; 
+        }
+        
+        /* 세 번째 점: 아쿠아 민트 (0.4초 뒤 출발) */
+        .bouncing-loader div:nth-child(3) {
+            background-color: #60a3bc; 
+            animation-delay: 0.4s; 
+        }
+
+        /* 
+          4. 애니메이션 지연(Delay) 설정 
+          통통 튕기는 '순서'를 만들기 위해 두 번째, 세 번째 점의 출발 시간을 늦춥니다.
+        */
+        .bouncing-loader div:nth-child(2) {
+            animation-delay: 0.2s; /* 두 번째 점은 0.2초 뒤에 출발 */
+        }
+        
+        .bouncing-loader div:nth-child(3) {
+            animation-delay: 0.4s; /* 세 번째 점은 0.4초 뒤에 출발 */
+        }
+
+        /* 
+          5. 키프레임(Keyframes) 정의 
+          위아래로 움직이는 효과를 만듭니다.
+        */
+        @keyframes bounce {
+            0% {
+                /* 시작 지점: 원래 위치 */
+                transform: translateY(0);
+            }
+            100% {
+                /* 끝 지점: 위로 20px 만큼 이동 (Y축의 마이너스 값이 위쪽을 의미합니다) */
+                transform: translateY(-20px);
+            }
+        }
